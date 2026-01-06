@@ -1,0 +1,26 @@
+{
+  "name": "vibe-mutation-test",
+  "version": "1.0.0",
+  "description": "Mutation testing experiment for vibe-coded AI-generated tests",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:vibe": "vitest run --config vitest.vibe.config.ts",
+    "test:spec": "vitest run --config vitest.spec.config.ts",
+    "test:props": "vitest run --config vitest.props.config.ts",
+    "mutate:vibe": "stryker run stryker.vibe.conf.json",
+    "mutate:spec": "stryker run stryker.spec.conf.json",
+    "mutate:props": "stryker run stryker.props.conf.json",
+    "mutate:all": "npm run mutate:vibe && npm run mutate:spec && npm run mutate:props"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^9.4.0",
+    "@stryker-mutator/typescript-checker": "^9.4.0",
+    "@stryker-mutator/vitest-runner": "^9.4.0",
+    "@types/node": "^22.10.2",
+    "fast-check": "^3.23.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.0.16"
+  }
+}
